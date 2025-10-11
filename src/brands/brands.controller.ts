@@ -27,7 +27,9 @@ export class BrandsController {
    * @returns Created brand
    */
   @Post()
-  async create(@Body() createBrandDto: CreateBrandDto): Promise<BrandResponseDto> {
+  async create(
+    @Body() createBrandDto: CreateBrandDto,
+  ): Promise<BrandResponseDto> {
     return this.brandsService.create(createBrandDto);
   }
 

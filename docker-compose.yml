@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: inky-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: inky_api
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - inky-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inky-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: inky_api
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - inky-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  # Development database with pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: inky-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@inky.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - '8080:80'
+    depends_on:
+      - postgres
+    networks:
+      - inky-network
+
+volumes:
+  postgres_data:
+
+networks:
+  inky-network:
+    driver: bridge

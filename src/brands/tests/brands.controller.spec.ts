@@ -1,9 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { BrandsController } from './brands.controller';
-import { BrandsService } from './brands.service';
-import { Brand } from './entities/brand.entity';
-import { CreateBrandDto } from './dto/create-brand.dto';
-import { UpdateBrandDto } from './dto/update-brand.dto';
+import { BrandsController } from '../brands.controller';
+import { BrandsService } from '../brands.service';
+import { Brand } from '../entities/brand.entity';
+import { CreateBrandDto } from '../dto/create-brand.dto';
+import { UpdateBrandDto } from '../dto/update-brand.dto';
 
 describe('BrandsController', () => {
   let controller: BrandsController;

@@ -11,6 +11,23 @@ async function createNestApp() {
 
       // Try to load the AppModule from different locations
       let AppModule;
+
+      // First, let's see what's available in the file system
+      console.log('Checking available files...');
+      try {
+        const fs = require('fs');
+        console.log('Current directory contents:', fs.readdirSync('.'));
+        console.log('Parent directory contents:', fs.readdirSync('..'));
+        if (fs.existsSync('../dist')) {
+          console.log('Dist directory contents:', fs.readdirSync('../dist'));
+        }
+        if (fs.existsSync('../src')) {
+          console.log('Src directory contents:', fs.readdirSync('../src'));
+        }
+      } catch (fsError) {
+        console.log('Could not read directory contents:', fsError.message);
+      }
+
       try {
         AppModule = require('../dist/app.module').AppModule;
         console.log('Using compiled AppModule');
@@ -21,8 +38,8 @@ async function createNestApp() {
           console.log('Using source AppModule');
         } catch (sourceError) {
           console.error('Both compiled and source modules failed:', {
-            compiledError,
-            sourceError,
+            compiledError: compiledError.message,
+            sourceError: sourceError.message,
           });
           throw new Error('AppModule not found in any location');
         }

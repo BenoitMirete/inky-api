@@ -6,11 +6,11 @@ services:
     container_name: inky-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: inky_api
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - '5432:5432'
+      - "${DB_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d
@@ -24,15 +24,15 @@ services:
     container_name: inky-api
     restart: unless-stopped
     environment:
-      NODE_ENV: development
-      DB_HOST: postgres
+      NODE_ENV: ${NODE_ENV}
+      DB_HOST: ${DB_HOST}
       DB_PORT: 5432
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      DB_DATABASE: inky_api
-      PORT: 3000
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: ${DB_DATABASE}
+      PORT: ${PORT}
     ports:
-      - '3000:3000'
+      - "${PORT}:3000"
     depends_on:
       postgres:
         condition: service_healthy

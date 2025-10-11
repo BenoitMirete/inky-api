@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   postgres:
@@ -6,17 +6,17 @@ services:
     container_name: inky-postgres-dev
     restart: unless-stopped
     environment:
-      POSTGRES_DB: inky_api
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - '5432:5432'
+      - "${DB_PORT}:5432"
     volumes:
       - postgres_dev_data:/var/lib/postgresql/data
     networks:
       - inky-network
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,15 +28,15 @@ services:
     container_name: inky-api-dev
     restart: unless-stopped
     environment:
-      NODE_ENV: development
-      DB_HOST: postgres
+      NODE_ENV: ${NODE_ENV}
+      DB_HOST: ${DB_HOST}
       DB_PORT: 5432
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      DB_DATABASE: inky_api
-      PORT: 3000
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: ${DB_DATABASE}
+      PORT: ${PORT}
     ports:
-      - '3000:3000'
+      - "${PORT}:3000"
     depends_on:
       postgres:
         condition: service_healthy

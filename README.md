@@ -23,7 +23,21 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+**Inky API** - A NestJS-based API with comprehensive CI/CD pipeline, testing, and code quality tools.
+
+This project includes:
+- 🚀 **NestJS Framework** - Progressive Node.js framework
+- 🧪 **Comprehensive Testing** - Unit, integration, and e2e tests
+- 🔧 **Code Quality** - ESLint, Prettier, and TypeScript strict mode
+- 🚦 **CI/CD Pipeline** - GitHub Actions for automated testing and deployment
+- 📝 **Commit Standards** - Husky and Commitlint for consistent commits
+- 🏗️ **Modular Architecture** - Clean, scalable code structure
+
+## CI/CD Status
+
+[![CI](https://github.com/ben/inky-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ben/inky-api/actions/workflows/ci.yml)
+[![Code Quality](https://github.com/ben/inky-api/actions/workflows/code-quality.yml/badge.svg)](https://github.com/ben/inky-api/actions/workflows/code-quality.yml)
+[![Dependencies](https://github.com/ben/inky-api/actions/workflows/dependencies.yml/badge.svg)](https://github.com/ben/inky-api/actions/workflows/dependencies.yml)
 
 ## Project setup
 
@@ -59,16 +73,49 @@ $ pnpm run test:cov
 
 ## Deployment
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### Vercel Deployment (Recommended)
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+This project is configured for automatic deployment to Vercel using GitHub Actions. Follow the [Vercel Setup Guide](./VERCEL_SETUP.md) for detailed instructions.
 
+**Quick Setup:**
+1. Create a Vercel account and project
+2. Add GitHub secrets (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`)
+3. Push to `main` branch for automatic deployment
+
+**Manual Deployment:**
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy to Vercel
+vercel --prod
+```
+
+### Other Deployment Options
+
+**Mau (Official NestJS Platform):**
 ```bash
 $ pnpm install -g @nestjs/mau
 $ mau deploy
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+**Docker:**
+```bash
+# Build Docker image
+docker build -t inky-api .
+
+# Run container
+docker run -p 3000:3000 inky-api
+```
+
+**Traditional Server:**
+```bash
+# Build for production
+pnpm build
+
+# Start production server
+pnpm start:prod
+```
 
 ## Resources
 

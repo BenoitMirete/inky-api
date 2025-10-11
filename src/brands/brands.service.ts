@@ -4,6 +4,9 @@ import { Repository } from 'typeorm';
 import { Brand } from './entities/brand.entity';
 import { CreateBrandDto } from './dto/create-brand.dto';
 import { UpdateBrandDto } from './dto/update-brand.dto';
+import { BrandResponseDto } from './dto/brand-response.dto';
+import { PaginationDto } from '../common/dto/pagination.dto';
+import { PaginatedResponseDto } from '../common/dto/paginated-response.dto';
 
 /**
  * Service responsible for brand business logic
@@ -20,19 +23,41 @@ export class BrandsService {
    * @param createBrandDto - Brand data to create
    * @returns Created brand
    */
-  async create(createBrandDto: CreateBrandDto): Promise<Brand> {
+  async create(createBrandDto: CreateBrandDto): Promise<BrandResponseDto> {
     const brand = this.brandRepository.create(createBrandDto);
-    return this.brandRepository.save(brand);
+    const savedBrand = await this.brandRepository.save(brand);
+    return this.mapToResponseDto(savedBrand);
   }
 
   /**
-   * Find all brands
-   * @returns Array of all brands
+   * Find all brands with pagination
+   * @param paginationDto - Pagination parameters
+   * @returns Paginated list of all brands
    */
-  async findAll(): Promise<Brand[]> {
-    return this.brandRepository.find({
+  async findAll(
+    paginationDto: PaginationDto,
+  ): Promise<PaginatedResponseDto<BrandResponseDto>> {
+    const { page = 1, limit = 10 } = paginationDto;
+    const skip = (page - 1) * limit;
+
+    const [brands, total] = await this.brandRepository.findAndCount({
+      relations: ['productRanges'],
+      skip,
+      take: limit,
       order: { createdAt: 'DESC' },
     });
+
+    const totalPages = Math.ceil(total / limit);
+
+    return {
+      data: brands.map((brand) => this.mapToResponseDto(brand)),
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNext: page < totalPages,
+      hasPrev: page > 1,
+    };
   }
 
   /**
@@ -41,12 +66,15 @@ export class BrandsService {
    * @returns Brand if found
    * @throws NotFoundException if brand not found
    */
-  async findOne(id: string): Promise<Brand> {
-    const brand = await this.brandRepository.findOne({ where: { id } });
+  async findOne(id: string): Promise<BrandResponseDto> {
+    const brand = await this.brandRepository.findOne({
+      where: { id },
+      relations: ['productRanges'],
+    });
     if (!brand) {
       throw new NotFoundException(`Brand with ID ${id} not found`);
     }
-    return brand;
+    return this.mapToResponseDto(brand);
   }
 
   /**
@@ -56,10 +84,17 @@ export class BrandsService {
    * @returns Updated brand
    * @throws NotFoundException if brand not found
    */
-  async update(id: string, updateBrandDto: UpdateBrandDto): Promise<Brand> {
-    const brand = await this.findOne(id);
+  async update(
+    id: string,
+    updateBrandDto: UpdateBrandDto,
+  ): Promise<BrandResponseDto> {
+    const brand = await this.brandRepository.findOne({ where: { id } });
+    if (!brand) {
+      throw new NotFoundException(`Brand with ID ${id} not found`);
+    }
     Object.assign(brand, updateBrandDto);
-    return this.brandRepository.save(brand);
+    const updatedBrand = await this.brandRepository.save(brand);
+    return this.mapToResponseDto(updatedBrand);
   }
 
   /**
@@ -68,7 +103,26 @@ export class BrandsService {
    * @throws NotFoundException if brand not found
    */
   async remove(id: string): Promise<void> {
-    const brand = await this.findOne(id);
+    const brand = await this.brandRepository.findOne({ where: { id } });
+    if (!brand) {
+      throw new NotFoundException(`Brand with ID ${id} not found`);
+    }
     await this.brandRepository.remove(brand);
+  }
+
+  /**
+   * Map Brand entity to response DTO
+   * @param brand - Brand entity
+   * @returns BrandResponseDto
+   */
+  private mapToResponseDto(brand: Brand): BrandResponseDto {
+    return {
+      id: brand.id,
+      name: brand.name,
+      link: brand.link,
+      description: brand.description,
+      createdAt: brand.createdAt,
+      updatedAt: brand.updatedAt,
+    };
   }
 }

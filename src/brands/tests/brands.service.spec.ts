@@ -5,6 +5,7 @@ import { BrandsService } from '../brands.service';
 import { Brand } from '../entities/brand.entity';
 import { CreateBrandDto } from '../dto/create-brand.dto';
 import { UpdateBrandDto } from '../dto/update-brand.dto';
+import { PaginationDto } from '../../common/dto/pagination.dto';
 
 describe('BrandsService', () => {
   let service: BrandsService;
@@ -13,6 +14,7 @@ describe('BrandsService', () => {
     create: jest.fn(),
     save: jest.fn(),
     find: jest.fn(),
+    findAndCount: jest.fn(),
     findOne: jest.fn(),
     remove: jest.fn(),
   };
@@ -63,12 +65,19 @@ describe('BrandsService', () => {
 
       expect(mockRepository.create).toHaveBeenCalledWith(createBrandDto);
       expect(mockRepository.save).toHaveBeenCalledWith(expectedBrand);
-      expect(result).toEqual(expectedBrand);
+      expect(result).toEqual({
+        id: expectedBrand.id,
+        name: expectedBrand.name,
+        link: expectedBrand.link,
+        description: expectedBrand.description,
+        createdAt: expectedBrand.createdAt,
+        updatedAt: expectedBrand.updatedAt,
+      });
     });
   });
 
   describe('findAll', () => {
-    it('should return an array of brands', async () => {
+    it('should return paginated brands', async () => {
       const expectedBrands: Brand[] = [
         {
           id: '123e4567-e89b-12d3-a456-426614174000',
@@ -77,6 +86,7 @@ describe('BrandsService', () => {
           description: 'Brand 1 description',
           createdAt: new Date(),
           updatedAt: new Date(),
+          productRanges: [],
         },
         {
           id: '123e4567-e89b-12d3-a456-426614174001',
@@ -85,17 +95,37 @@ describe('BrandsService', () => {
           description: 'Brand 2 description',
           createdAt: new Date(),
           updatedAt: new Date(),
+          productRanges: [],
         },
       ];
 
-      mockRepository.find.mockResolvedValue(expectedBrands);
+      const paginationDto: PaginationDto = { page: 1, limit: 10 };
+      mockRepository.findAndCount.mockResolvedValue([expectedBrands, 2]);
 
-      const result = await service.findAll();
+      const result = await service.findAll(paginationDto);
 
-      expect(mockRepository.find).toHaveBeenCalledWith({
+      expect(mockRepository.findAndCount).toHaveBeenCalledWith({
+        relations: ['productRanges'],
+        skip: 0,
+        take: 10,
         order: { createdAt: 'DESC' },
       });
-      expect(result).toEqual(expectedBrands);
+      expect(result).toEqual({
+        data: expectedBrands.map((brand) => ({
+          id: brand.id,
+          name: brand.name,
+          link: brand.link,
+          description: brand.description,
+          createdAt: brand.createdAt,
+          updatedAt: brand.updatedAt,
+        })),
+        page: 1,
+        limit: 10,
+        total: 2,
+        totalPages: 1,
+        hasNext: false,
+        hasPrev: false,
+      });
     });
   });
 
@@ -109,6 +139,7 @@ describe('BrandsService', () => {
         description: 'A test brand',
         createdAt: new Date(),
         updatedAt: new Date(),
+        productRanges: [],
       };
 
       mockRepository.findOne.mockResolvedValue(expectedBrand);
@@ -117,8 +148,16 @@ describe('BrandsService', () => {
 
       expect(mockRepository.findOne).toHaveBeenCalledWith({
         where: { id: brandId },
+        relations: ['productRanges'],
       });
-      expect(result).toEqual(expectedBrand);
+      expect(result).toEqual({
+        id: expectedBrand.id,
+        name: expectedBrand.name,
+        link: expectedBrand.link,
+        description: expectedBrand.description,
+        createdAt: expectedBrand.createdAt,
+        updatedAt: expectedBrand.updatedAt,
+      });
     });
 
     it('should throw NotFoundException when brand not found', async () => {
@@ -129,6 +168,7 @@ describe('BrandsService', () => {
       await expect(service.findOne(brandId)).rejects.toThrow(NotFoundException);
       expect(mockRepository.findOne).toHaveBeenCalledWith({
         where: { id: brandId },
+        relations: ['productRanges'],
       });
     });
   });
@@ -164,7 +204,14 @@ describe('BrandsService', () => {
         where: { id: brandId },
       });
       expect(mockRepository.save).toHaveBeenCalledWith(updatedBrand);
-      expect(result).toEqual(updatedBrand);
+      expect(result).toEqual({
+        id: updatedBrand.id,
+        name: updatedBrand.name,
+        link: updatedBrand.link,
+        description: updatedBrand.description,
+        createdAt: updatedBrand.createdAt,
+        updatedAt: updatedBrand.updatedAt,
+      });
     });
 
     it('should throw NotFoundException when brand not found', async () => {

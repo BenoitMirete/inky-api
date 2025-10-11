@@ -8,6 +8,7 @@ import {
   Delete,
   HttpCode,
   HttpStatus,
+  Query,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -15,11 +16,14 @@ import {
   ApiResponse,
   ApiParam,
   ApiBody,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { BrandsService } from './brands.service';
 import { CreateBrandDto } from './dto/create-brand.dto';
 import { UpdateBrandDto } from './dto/update-brand.dto';
 import { BrandResponseDto } from './dto/brand-response.dto';
+import { PaginationDto } from '../common/dto/pagination.dto';
+import { PaginatedResponseDto } from '../common/dto/paginated-response.dto';
 
 /**
  * Controller responsible for handling brand-related HTTP requests
@@ -50,18 +54,33 @@ export class BrandsController {
   }
 
   /**
-   * Get all brands
-   * @returns Array of all brands
+   * Get all brands with pagination
+   * @param paginationDto - Pagination parameters
+   * @returns Paginated list of all brands
    */
   @Get()
-  @ApiOperation({ summary: 'Get all brands' })
+  @ApiOperation({ summary: 'Get all brands with pagination' })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    description: 'Page number (1-based)',
+    example: 1,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    description: 'Number of items per page',
+    example: 10,
+  })
   @ApiResponse({
     status: 200,
-    description: 'List of all brands',
-    type: [BrandResponseDto],
+    description: 'Paginated list of brands',
+    type: PaginatedResponseDto<BrandResponseDto>,
   })
-  async findAll(): Promise<BrandResponseDto[]> {
-    return this.brandsService.findAll();
+  async findAll(
+    @Query() paginationDto: PaginationDto,
+  ): Promise<PaginatedResponseDto<BrandResponseDto>> {
+    return this.brandsService.findAll(paginationDto);
   }
 
   /**

@@ -1,4 +1,13 @@
-import { IsString, IsOptional, IsUrl, IsNumber, IsBoolean, IsUUID, MaxLength, Min } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  IsUrl,
+  IsNumber,
+  IsBoolean,
+  IsUUID,
+  MaxLength,
+  Min,
+} from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -46,7 +55,7 @@ export class CreateProductRangeDto {
    */
   @ApiPropertyOptional({
     description: 'Optional price of the product range',
-    example: 150.00,
+    example: 150.0,
     minimum: 0,
   })
   @IsOptional()

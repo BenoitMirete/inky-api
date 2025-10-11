@@ -45,7 +45,7 @@ export class ProductRangeResponseDto {
    */
   @ApiPropertyOptional({
     description: 'Optional price of the product range',
-    example: 150.00,
+    example: 150.0,
   })
   price?: number;
 

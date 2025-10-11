@@ -21,6 +21,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Show git log
+        run: |
+          echo "Git log:"
+          git log --oneline -5
+          echo "Current commit:"
+          git rev-parse HEAD
+
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
@@ -142,4 +149,11 @@ jobs:
         run: pnpm exec prettier --check "src/**/*.ts" "test/**/*.ts"
 
       - name: Check commit message format
-        run: pnpm exec commitlint --from HEAD~1 --to HEAD --verbose
+        run: |
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            echo "Previous commit found, checking commit message format"
+            pnpm exec commitlint --from HEAD~1 --to HEAD --verbose
+          else
+            echo "No previous commit found, checking current commit message"
+            pnpm exec commitlint --edit HEAD --verbose
+          fi

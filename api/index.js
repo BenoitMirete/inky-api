@@ -8,7 +8,7 @@ async function createNestApp() {
   if (!cachedApp) {
     try {
       console.log('Creating NestJS app...');
-      
+
       // Try to load the AppModule from different locations
       let AppModule;
       try {
@@ -20,11 +20,14 @@ async function createNestApp() {
           AppModule = require('../src/app.module').AppModule;
           console.log('Using source AppModule');
         } catch (sourceError) {
-          console.error('Both compiled and source modules failed:', { compiledError, sourceError });
+          console.error('Both compiled and source modules failed:', {
+            compiledError,
+            sourceError,
+          });
           throw new Error('AppModule not found in any location');
         }
       }
-      
+
       const expressApp = express();
       const adapter = new ExpressAdapter(expressApp);
       cachedApp = await NestFactory.create(AppModule, adapter);

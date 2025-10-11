@@ -3,7 +3,7 @@
   "buildCommand": "pnpm install && pnpm build",
   "builds": [
     {
-      "src": "api/hello.js",
+      "src": "api/index.js",
       "use": "@vercel/node",
       "config": {
         "maxLambdaSize": "50mb",
@@ -14,7 +14,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "api/hello.js"
+      "dest": "api/index.js"
     }
   ],
   "env": {

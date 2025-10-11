@@ -4,7 +4,9 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
+import { ProductRange } from '../../product-ranges/entities/product-range.entity';
 
 /**
  * Brand entity representing a brand in the system
@@ -46,4 +48,10 @@ export class Brand {
    */
   @UpdateDateColumn()
   updatedAt: Date;
+
+  /**
+   * Product ranges associated with this brand
+   */
+  @OneToMany(() => ProductRange, (productRange) => productRange.brand)
+  productRanges: ProductRange[];
 }

@@ -1,2 +1,2 @@
 # Run commitlint
-pnpm exec commitlint --edit $1
+cd "$(dirname "$0")/.." && pnpm exec commitlint --edit $1

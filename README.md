@@ -9,11 +9,14 @@ A modern, production-ready NestJS API with comprehensive CI/CD pipeline, automat
 ## ✨ Features
 
 - 🚀 **NestJS Framework** - Modern, scalable Node.js backend
+- 🗄️ **PostgreSQL Database** - Robust relational database with TypeORM
+- 🏷️ **Brand Management** - Complete CRUD operations for brand entities
 - 🧪 **Comprehensive Testing** - Unit, integration, and e2e tests
 - 🔧 **Code Quality** - ESLint, Prettier, and TypeScript strict mode
 - 🚦 **CI/CD Pipeline** - Automated testing and deployment with GitHub Actions
 - 📝 **Commit Standards** - Husky and Commitlint for consistent commits
 - 🏗️ **Modular Architecture** - Clean, scalable code structure
+- 🐳 **Docker Support** - Containerized development and production environments
 - 🌐 **Vercel Deployment** - Serverless deployment with automatic scaling
 - 🔒 **Security** - Automated security audits and dependency updates
 
@@ -23,8 +26,31 @@ A modern, production-ready NestJS API with comprehensive CI/CD pipeline, automat
 
 - Node.js 18.x or 20.x
 - pnpm (recommended) or npm
+- Docker and Docker Compose (for database)
 
 ### Installation
+
+#### Option 1: Docker Compose (Recommended)
+
+```bash
+# Clone the repository
+git clone https://github.com/ben/inky-api.git
+cd inky-api
+
+# Start PostgreSQL database
+docker-compose -f docker-compose.dev.yml up -d
+
+# Install dependencies
+pnpm install
+
+# Copy environment file
+cp env.example .env
+
+# Start development server
+pnpm start:dev
+```
+
+#### Option 2: Local PostgreSQL
 
 ```bash
 # Clone the repository
@@ -33,6 +59,13 @@ cd inky-api
 
 # Install dependencies
 pnpm install
+
+# Set up PostgreSQL database
+createdb inky_api
+
+# Copy and configure environment
+cp env.example .env
+# Edit .env with your database credentials
 
 # Start development server
 pnpm start:dev
@@ -47,13 +80,34 @@ The API will be available at `http://localhost:3000`
 - `GET /` - Welcome message with API information
 - `GET /health` - Health check endpoint
 
-### Example Response
+### Brand Management Endpoints
 
+- `GET /brands` - Get all brands
+- `POST /brands` - Create a new brand
+- `GET /brands/:id` - Get a specific brand
+- `PATCH /brands/:id` - Update a brand
+- `DELETE /brands/:id` - Delete a brand
+
+### Example Responses
+
+**Welcome Message:**
 ```json
 {
   "message": "Welcome to Inky API! 🎨",
   "version": "1.0.0",
   "timestamp": "2025-10-11T14:23:35.725Z"
+}
+```
+
+**Brand Creation:**
+```json
+{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "name": "Nike",
+  "link": "https://nike.com",
+  "description": "Just Do It",
+  "createdAt": "2025-10-11T14:23:35.725Z",
+  "updatedAt": "2025-10-11T14:23:35.725Z"
 }
 ```
 
@@ -90,9 +144,34 @@ src/
 │   ├── welcome.service.ts
 │   ├── welcome.module.ts
 │   └── *.spec.ts      # Tests
+├── brands/            # Brand management module
+│   ├── entities/       # Database entities
+│   ├── dto/           # Data transfer objects
+│   ├── brands.controller.ts
+│   ├── brands.service.ts
+│   ├── brands.module.ts
+│   └── *.spec.ts      # Tests
 ├── app.module.ts      # Root module
 └── main.ts           # Application entry point
 ```
+
+### Database Management
+
+**Using Docker Compose:**
+```bash
+# Start database
+docker-compose -f docker-compose.dev.yml up -d
+
+# Access pgAdmin (optional)
+# Open http://localhost:8080
+# Email: admin@inky.com, Password: admin
+
+# Stop database
+docker-compose -f docker-compose.dev.yml down
+```
+
+**Database Schema:**
+- **Brands Table**: `id` (UUID), `name`, `link`, `description`, `createdAt`, `updatedAt`
 
 ## 🚀 Deployment
 
@@ -126,6 +205,14 @@ pnpm start:prod
 Create a `.env` file in the root directory:
 
 ```env
+# Database Configuration
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+DB_DATABASE=inky_api
+
+# Application Configuration
 NODE_ENV=development
 PORT=3000
 ```

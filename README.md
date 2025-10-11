@@ -71,16 +71,20 @@ The API will be available at `http://localhost:3000`
 
 ### Welcome Endpoints
 
-- `GET /` - Welcome message with API information
-- `GET /health` - Health check endpoint
+- `GET /api/v1/` - Welcome message with API information
+- `GET /api/v1/health` - Health check endpoint
 
 ### Brand Management Endpoints
 
-- `GET /brands` - Get all brands
-- `POST /brands` - Create a new brand
-- `GET /brands/:id` - Get a specific brand
-- `PATCH /brands/:id` - Update a brand
-- `DELETE /brands/:id` - Delete a brand
+- `GET /api/v1/brands` - Get all brands
+- `POST /api/v1/brands` - Create a new brand
+- `GET /api/v1/brands/:id` - Get a specific brand
+- `PATCH /api/v1/brands/:id` - Update a brand
+- `DELETE /api/v1/brands/:id` - Delete a brand
+
+### API Documentation
+
+- `GET /api/v1/docs` - Swagger/OpenAPI documentation
 
 ### Example Responses
 
@@ -104,6 +108,13 @@ The API will be available at `http://localhost:3000`
   "updatedAt": "2025-10-11T14:23:35.725Z"
 }
 ```
+
+**API Documentation:**
+Visit `http://localhost:3000/api/v1/docs` for interactive Swagger documentation with:
+- Complete API reference
+- Request/response examples
+- Try-it-out functionality
+- Schema definitions
 
 ## 🛠️ Development
 

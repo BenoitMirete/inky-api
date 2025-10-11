@@ -9,6 +9,13 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiParam,
+  ApiBody,
+} from '@nestjs/swagger';
 import { BrandsService } from './brands.service';
 import { CreateBrandDto } from './dto/create-brand.dto';
 import { UpdateBrandDto } from './dto/update-brand.dto';
@@ -17,6 +24,7 @@ import { BrandResponseDto } from './dto/brand-response.dto';
 /**
  * Controller responsible for handling brand-related HTTP requests
  */
+@ApiTags('brands')
 @Controller('brands')
 export class BrandsController {
   constructor(private readonly brandsService: BrandsService) {}
@@ -27,6 +35,14 @@ export class BrandsController {
    * @returns Created brand
    */
   @Post()
+  @ApiOperation({ summary: 'Create a new brand' })
+  @ApiBody({ type: CreateBrandDto })
+  @ApiResponse({
+    status: 201,
+    description: 'Brand created successfully',
+    type: BrandResponseDto,
+  })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
   async create(
     @Body() createBrandDto: CreateBrandDto,
   ): Promise<BrandResponseDto> {
@@ -38,6 +54,12 @@ export class BrandsController {
    * @returns Array of all brands
    */
   @Get()
+  @ApiOperation({ summary: 'Get all brands' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all brands',
+    type: [BrandResponseDto],
+  })
   async findAll(): Promise<BrandResponseDto[]> {
     return this.brandsService.findAll();
   }
@@ -48,6 +70,14 @@ export class BrandsController {
    * @returns Brand if found
    */
   @Get(':id')
+  @ApiOperation({ summary: 'Get a brand by ID' })
+  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiResponse({
+    status: 200,
+    description: 'Brand found',
+    type: BrandResponseDto,
+  })
+  @ApiResponse({ status: 404, description: 'Brand not found' })
   async findOne(@Param('id') id: string): Promise<BrandResponseDto> {
     return this.brandsService.findOne(id);
   }
@@ -59,6 +89,16 @@ export class BrandsController {
    * @returns Updated brand
    */
   @Patch(':id')
+  @ApiOperation({ summary: 'Update a brand' })
+  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiBody({ type: UpdateBrandDto })
+  @ApiResponse({
+    status: 200,
+    description: 'Brand updated successfully',
+    type: BrandResponseDto,
+  })
+  @ApiResponse({ status: 404, description: 'Brand not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
   async update(
     @Param('id') id: string,
     @Body() updateBrandDto: UpdateBrandDto,
@@ -72,6 +112,10 @@ export class BrandsController {
    */
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Delete a brand' })
+  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiResponse({ status: 204, description: 'Brand deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Brand not found' })
   async remove(@Param('id') id: string): Promise<void> {
     return this.brandsService.remove(id);
   }

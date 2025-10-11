@@ -71,7 +71,11 @@ export class BrandsController {
    */
   @Get(':id')
   @ApiOperation({ summary: 'Get a brand by ID' })
-  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiParam({
+    name: 'id',
+    description: 'Brand UUID',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
   @ApiResponse({
     status: 200,
     description: 'Brand found',
@@ -90,7 +94,11 @@ export class BrandsController {
    */
   @Patch(':id')
   @ApiOperation({ summary: 'Update a brand' })
-  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiParam({
+    name: 'id',
+    description: 'Brand UUID',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
   @ApiBody({ type: UpdateBrandDto })
   @ApiResponse({
     status: 200,
@@ -113,7 +121,11 @@ export class BrandsController {
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a brand' })
-  @ApiParam({ name: 'id', description: 'Brand UUID', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiParam({
+    name: 'id',
+    description: 'Brand UUID',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
   @ApiResponse({ status: 204, description: 'Brand deleted successfully' })
   @ApiResponse({ status: 404, description: 'Brand not found' })
   async remove(@Param('id') id: string): Promise<void> {

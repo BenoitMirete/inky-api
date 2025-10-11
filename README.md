@@ -37,17 +37,8 @@ A modern, production-ready NestJS API with comprehensive CI/CD pipeline, automat
 git clone https://github.com/ben/inky-api.git
 cd inky-api
 
-# Start PostgreSQL database
+# Start PostgreSQL database and API
 docker-compose -f docker-compose.dev.yml up -d
-
-# Install dependencies
-pnpm install
-
-# Copy environment file
-cp env.example .env
-
-# Start development server
-pnpm start:dev
 ```
 
 #### Option 2: Local PostgreSQL
@@ -159,14 +150,13 @@ src/
 
 **Using Docker Compose:**
 ```bash
-# Start database
+# Start database and API
 docker-compose -f docker-compose.dev.yml up -d
 
-# Access pgAdmin (optional)
-# Open http://localhost:8080
-# Email: admin@inky.com, Password: admin
+# View logs
+docker-compose -f docker-compose.dev.yml logs -f
 
-# Stop database
+# Stop services
 docker-compose -f docker-compose.dev.yml down
 ```
 

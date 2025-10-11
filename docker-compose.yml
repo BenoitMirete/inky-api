@@ -42,20 +42,6 @@ services:
       - .:/app
       - /app/node_modules
 
-  # Development database with pgAdmin for database management
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: inky-pgadmin
-    restart: unless-stopped
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@inky.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-    ports:
-      - '8080:80'
-    depends_on:
-      - postgres
-    networks:
-      - inky-network
 
 volumes:
   postgres_data:

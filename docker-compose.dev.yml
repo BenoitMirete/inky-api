@@ -21,21 +21,30 @@ services:
       timeout: 5s
       retries: 5
 
-  # Development database with pgAdmin for database management
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: inky-pgadmin-dev
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inky-api-dev
     restart: unless-stopped
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@inky.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      NODE_ENV: development
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: inky_api
+      PORT: 3000
     ports:
-      - '8080:80'
+      - '3000:3000'
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - inky-network
+    volumes:
+      - .:/app
+      - /app/node_modules
 
 volumes:
   postgres_dev_data:

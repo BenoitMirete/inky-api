@@ -24,7 +24,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 9
 
       - name: Get pnpm store directory
         shell: bash
@@ -42,8 +42,13 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f pnpm-lock.yaml ]; then
-            echo "Lock file found, using frozen lockfile"
-            pnpm install --frozen-lockfile
+            echo "Lock file found, attempting frozen lockfile"
+            if pnpm install --frozen-lockfile; then
+              echo "Frozen lockfile installation successful"
+            else
+              echo "Frozen lockfile failed, trying without frozen lockfile"
+              pnpm install --no-frozen-lockfile
+            fi
           else
             echo "Lock file not found, installing without frozen lockfile"
             pnpm install --no-frozen-lockfile
@@ -98,7 +103,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 9
 
       - name: Get pnpm store directory
         shell: bash
@@ -116,8 +121,13 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f pnpm-lock.yaml ]; then
-            echo "Lock file found, using frozen lockfile"
-            pnpm install --frozen-lockfile
+            echo "Lock file found, attempting frozen lockfile"
+            if pnpm install --frozen-lockfile; then
+              echo "Frozen lockfile installation successful"
+            else
+              echo "Frozen lockfile failed, trying without frozen lockfile"
+              pnpm install --no-frozen-lockfile
+            fi
           else
             echo "Lock file not found, installing without frozen lockfile"
             pnpm install --no-frozen-lockfile

@@ -76,11 +76,20 @@ The API will be available at `http://localhost:3000`
 
 ### Brand Management Endpoints
 
-- `GET /api/v1/brands` - Get all brands
+- `GET /api/v1/brands` - Get all brands (with pagination)
 - `POST /api/v1/brands` - Create a new brand
 - `GET /api/v1/brands/:id` - Get a specific brand
 - `PATCH /api/v1/brands/:id` - Update a brand
 - `DELETE /api/v1/brands/:id` - Delete a brand
+
+### Product Range Management Endpoints
+
+- `GET /api/v1/product-ranges` - Get all product ranges (with pagination)
+- `POST /api/v1/product-ranges` - Create a new product range
+- `GET /api/v1/product-ranges/brand/:brandId` - Get product ranges by brand (with pagination)
+- `GET /api/v1/product-ranges/:id` - Get a specific product range
+- `PATCH /api/v1/product-ranges/:id` - Update a product range
+- `DELETE /api/v1/product-ranges/:id` - Delete a product range
 
 ### API Documentation
 
@@ -106,6 +115,35 @@ The API will be available at `http://localhost:3000`
   "description": "Just Do It",
   "createdAt": "2025-10-11T14:23:35.725Z",
   "updatedAt": "2025-10-11T14:23:35.725Z"
+}
+```
+
+**Product Range Creation:**
+```json
+{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "name": "Air Max 270",
+  "description": "Comfortable running shoes with Air Max technology",
+  "link": "https://nike.com/air-max-270",
+  "price": 150.00,
+  "currency": "USD",
+  "isActive": true,
+  "brandId": "123e4567-e89b-12d3-a456-426614174000",
+  "createdAt": "2025-10-11T14:23:35.725Z",
+  "updatedAt": "2025-10-11T14:23:35.725Z"
+}
+```
+
+**Paginated Response Example:**
+```json
+{
+  "data": [...],
+  "page": 1,
+  "limit": 10,
+  "total": 25,
+  "totalPages": 3,
+  "hasNext": true,
+  "hasPrev": false
 }
 ```
 

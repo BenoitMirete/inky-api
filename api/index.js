@@ -2,21 +2,29 @@ const { NestFactory } = require('@nestjs/core');
 const { ExpressAdapter } = require('@nestjs/platform-express');
 const express = require('express');
 
-// Import the compiled module
-let AppModule;
-try {
-  AppModule = require('../dist/app.module').AppModule;
-} catch (error) {
-  console.error('Error loading AppModule:', error);
-  throw new Error('AppModule not found. Make sure the application is built.');
-}
-
 let cachedApp;
 
 async function createNestApp() {
   if (!cachedApp) {
     try {
       console.log('Creating NestJS app...');
+      
+      // Try to load the AppModule from different locations
+      let AppModule;
+      try {
+        AppModule = require('../dist/app.module').AppModule;
+        console.log('Using compiled AppModule');
+      } catch (compiledError) {
+        console.log('Compiled module not found, trying source...');
+        try {
+          AppModule = require('../src/app.module').AppModule;
+          console.log('Using source AppModule');
+        } catch (sourceError) {
+          console.error('Both compiled and source modules failed:', { compiledError, sourceError });
+          throw new Error('AppModule not found in any location');
+        }
+      }
+      
       const expressApp = express();
       const adapter = new ExpressAdapter(expressApp);
       cachedApp = await NestFactory.create(AppModule, adapter);
@@ -36,7 +44,6 @@ module.exports = async (req, res) => {
     const app = await createNestApp();
     const expressApp = app.getHttpAdapter().getInstance();
 
-    // Wrap in a promise to handle async properly
     return new Promise((resolve, reject) => {
       expressApp(req, res, (err) => {
         if (err) {

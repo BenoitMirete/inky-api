@@ -13,7 +13,7 @@ export class WelcomeController {
    * @returns Welcome message with version and timestamp
    */
   @Get()
-  getWelcome() {
+  getWelcome(): { message: string; version: string; timestamp: string } {
     return this.welcomeService.getWelcomeMessage();
   }
 
@@ -22,7 +22,7 @@ export class WelcomeController {
    * @returns Health status information
    */
   @Get('health')
-  getHealth() {
+  getHealth(): { status: string; uptime: number } {
     return this.welcomeService.getHealthStatus();
   }
 }

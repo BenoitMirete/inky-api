@@ -1,7 +1,15 @@
 const { NestFactory } = require('@nestjs/core');
-const { AppModule } = require('../dist/app.module');
 const { ExpressAdapter } = require('@nestjs/platform-express');
 const express = require('express');
+
+// Import the compiled module
+let AppModule;
+try {
+  AppModule = require('../dist/app.module').AppModule;
+} catch (error) {
+  console.error('Error loading AppModule:', error);
+  throw new Error('AppModule not found. Make sure the application is built.');
+}
 
 let cachedApp;
 

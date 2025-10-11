@@ -40,7 +40,14 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            echo "Lock file found, using frozen lockfile"
+            pnpm install --frozen-lockfile
+          else
+            echo "Lock file not found, installing without frozen lockfile"
+            pnpm install --no-frozen-lockfile
+          fi
 
       - name: Run ESLint with detailed output
         run: pnpm lint --format=json > eslint-report.json || true
@@ -107,7 +114,14 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            echo "Lock file found, using frozen lockfile"
+            pnpm install --frozen-lockfile
+          else
+            echo "Lock file not found, installing without frozen lockfile"
+            pnpm install --no-frozen-lockfile
+          fi
 
       - name: Build application
         run: pnpm build

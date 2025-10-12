@@ -11,7 +11,7 @@ export class PaginatedResponseDto<T> {
     description: 'Array of items for the current page',
     isArray: true,
   })
-  data: T[];
+  data!: T[];
 
   /**
    * Current page number
@@ -20,7 +20,7 @@ export class PaginatedResponseDto<T> {
     description: 'Current page number',
     example: 1,
   })
-  page: number;
+  page!: number;
 
   /**
    * Number of items per page
@@ -29,7 +29,7 @@ export class PaginatedResponseDto<T> {
     description: 'Number of items per page',
     example: 10,
   })
-  limit: number;
+  limit!: number;
 
   /**
    * Total number of items
@@ -38,7 +38,7 @@ export class PaginatedResponseDto<T> {
     description: 'Total number of items',
     example: 25,
   })
-  total: number;
+  total!: number;
 
   /**
    * Total number of pages
@@ -47,7 +47,7 @@ export class PaginatedResponseDto<T> {
     description: 'Total number of pages',
     example: 3,
   })
-  totalPages: number;
+  totalPages!: number;
 
   /**
    * Whether there is a next page
@@ -56,7 +56,7 @@ export class PaginatedResponseDto<T> {
     description: 'Whether there is a next page',
     example: true,
   })
-  hasNext: boolean;
+  hasNext!: boolean;
 
   /**
    * Whether there is a previous page
@@ -65,5 +65,5 @@ export class PaginatedResponseDto<T> {
     description: 'Whether there is a previous page',
     example: false,
   })
-  hasPrev: boolean;
+  hasPrev!: boolean;
 }

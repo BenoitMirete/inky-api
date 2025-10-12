@@ -1,13 +1,4 @@
-import {
-  IsString,
-  IsOptional,
-  IsUrl,
-  IsNumber,
-  IsBoolean,
-  IsUUID,
-  MaxLength,
-  Min,
-} from 'class-validator';
+import { IsString, IsOptional, IsUUID, MaxLength } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -24,7 +15,7 @@ export class CreateProductRangeDto {
   })
   @IsString()
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   /**
    * Optional description of the product range
@@ -38,57 +29,6 @@ export class CreateProductRangeDto {
   description?: string;
 
   /**
-   * Optional link/URL for the product range
-   */
-  @ApiPropertyOptional({
-    description: 'Optional link/URL for the product range',
-    example: 'https://nike.com/air-max-270',
-    maxLength: 500,
-  })
-  @IsOptional()
-  @IsUrl()
-  @MaxLength(500)
-  link?: string;
-
-  /**
-   * Optional price of the product range
-   */
-  @ApiPropertyOptional({
-    description: 'Optional price of the product range',
-    example: 150.0,
-    minimum: 0,
-  })
-  @IsOptional()
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
-  price?: number;
-
-  /**
-   * Optional currency for the price
-   */
-  @ApiPropertyOptional({
-    description: 'Optional currency for the price',
-    example: 'USD',
-    maxLength: 3,
-  })
-  @IsOptional()
-  @IsString()
-  @MaxLength(3)
-  currency?: string;
-
-  /**
-   * Whether the product range is active
-   */
-  @ApiPropertyOptional({
-    description: 'Whether the product range is active',
-    example: true,
-    default: true,
-  })
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
-
-  /**
    * ID of the brand this product range belongs to
    */
   @ApiProperty({
@@ -96,5 +36,5 @@ export class CreateProductRangeDto {
     example: '123e4567-e89b-12d3-a456-426614174000',
   })
   @IsUUID()
-  brandId: string;
+  brandId!: string;
 }

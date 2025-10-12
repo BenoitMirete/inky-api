@@ -11,7 +11,7 @@ export class ProductRangeResponseDto {
     description: 'Unique identifier for the product range',
     example: '123e4567-e89b-12d3-a456-426614174000',
   })
-  id: string;
+  id!: string;
 
   /**
    * Name of the product range
@@ -20,7 +20,7 @@ export class ProductRangeResponseDto {
     description: 'Name of the product range',
     example: 'Air Max 270',
   })
-  name: string;
+  name!: string;
 
   /**
    * Optional description of the product range
@@ -32,49 +32,13 @@ export class ProductRangeResponseDto {
   description?: string;
 
   /**
-   * Optional link/URL for the product range
-   */
-  @ApiPropertyOptional({
-    description: 'Optional link/URL for the product range',
-    example: 'https://nike.com/air-max-270',
-  })
-  link?: string;
-
-  /**
-   * Optional price of the product range
-   */
-  @ApiPropertyOptional({
-    description: 'Optional price of the product range',
-    example: 150.0,
-  })
-  price?: number;
-
-  /**
-   * Optional currency for the price
-   */
-  @ApiPropertyOptional({
-    description: 'Optional currency for the price',
-    example: 'USD',
-  })
-  currency?: string;
-
-  /**
-   * Whether the product range is active
-   */
-  @ApiProperty({
-    description: 'Whether the product range is active',
-    example: true,
-  })
-  isActive: boolean;
-
-  /**
    * ID of the brand this product range belongs to
    */
   @ApiProperty({
     description: 'ID of the brand this product range belongs to',
     example: '123e4567-e89b-12d3-a456-426614174000',
   })
-  brandId: string;
+  brandId!: string;
 
   /**
    * Timestamp when the product range was created
@@ -83,7 +47,7 @@ export class ProductRangeResponseDto {
     description: 'Timestamp when the product range was created',
     example: '2025-10-11T14:23:35.725Z',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   /**
    * Timestamp when the product range was last updated
@@ -92,5 +56,5 @@ export class ProductRangeResponseDto {
     description: 'Timestamp when the product range was last updated',
     example: '2025-10-11T14:23:35.725Z',
   })
-  updatedAt: Date;
+  updatedAt!: Date;
 }

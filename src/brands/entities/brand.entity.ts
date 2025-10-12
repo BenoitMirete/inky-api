@@ -17,13 +17,13 @@ export class Brand {
    * Unique identifier for the brand (UUID)
    */
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   /**
    * Name of the brand
    */
   @Column({ type: 'varchar', length: 255, unique: true })
-  name: string;
+  name!: string;
 
   /**
    * Optional link/URL for the brand
@@ -41,17 +41,17 @@ export class Brand {
    * Timestamp when the brand was created
    */
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   /**
    * Timestamp when the brand was last updated
    */
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 
   /**
    * Product ranges associated with this brand
    */
   @OneToMany(() => ProductRange, (productRange) => productRange.brand)
-  productRanges: ProductRange[];
+  productRanges!: ProductRange[];
 }

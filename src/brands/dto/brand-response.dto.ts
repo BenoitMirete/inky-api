@@ -11,7 +11,7 @@ export class BrandResponseDto {
     description: 'Unique identifier for the brand',
     example: '123e4567-e89b-12d3-a456-426614174000',
   })
-  id: string;
+  id!: string;
 
   /**
    * Name of the brand
@@ -20,7 +20,7 @@ export class BrandResponseDto {
     description: 'Name of the brand',
     example: 'Nike',
   })
-  name: string;
+  name!: string;
 
   /**
    * Optional link/URL for the brand
@@ -47,7 +47,7 @@ export class BrandResponseDto {
     description: 'Timestamp when the brand was created',
     example: '2025-10-11T14:23:35.725Z',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   /**
    * Timestamp when the brand was last updated
@@ -56,5 +56,5 @@ export class BrandResponseDto {
     description: 'Timestamp when the brand was last updated',
     example: '2025-10-11T14:23:35.725Z',
   })
-  updatedAt: Date;
+  updatedAt!: Date;
 }

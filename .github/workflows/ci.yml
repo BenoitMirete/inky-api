@@ -154,6 +154,6 @@ jobs:
             echo "Previous commit found, checking commit message format"
             pnpm exec commitlint --from HEAD~1 --to HEAD --verbose
           else
-            echo "No previous commit found, checking current commit message"
-            pnpm exec commitlint --edit HEAD --verbose
+            echo "No previous commit found, skipping commit message check"
+            echo "This is likely the first commit or a shallow clone"
           fi

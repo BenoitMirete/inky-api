@@ -56,6 +56,7 @@ describe('BrandsService', () => {
         description: 'A test brand',
         createdAt: new Date(),
         updatedAt: new Date(),
+        productRanges: [],
       };
 
       mockRepository.create.mockReturnValue(expectedBrand);
@@ -188,6 +189,7 @@ describe('BrandsService', () => {
         description: 'Original description',
         createdAt: new Date(),
         updatedAt: new Date(),
+        productRanges: [],
       };
 
       const updatedBrand: Brand = {
@@ -238,6 +240,7 @@ describe('BrandsService', () => {
         description: 'A test brand',
         createdAt: new Date(),
         updatedAt: new Date(),
+        productRanges: [],
       };
 
       mockRepository.findOne.mockResolvedValue(existingBrand);

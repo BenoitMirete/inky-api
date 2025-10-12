@@ -6,9 +6,20 @@ import { ProductRange } from '../entities/product-range.entity';
 import { CreateProductRangeDto } from '../dto/create-product-range.dto';
 import { UpdateProductRangeDto } from '../dto/update-product-range.dto';
 import { PaginationDto } from '../../common/dto/pagination.dto';
+import { Brand } from '../../brands/entities/brand.entity';
 
 describe('ProductRangesService', () => {
   let service: ProductRangesService;
+
+  const mockBrand: Brand = {
+    id: '123e4567-e89b-12d3-a456-426614174000',
+    name: 'Test Brand',
+    link: 'https://testbrand.com',
+    description: 'A test brand',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    productRanges: [],
+  };
 
   const mockRepository = {
     create: jest.fn(),
@@ -61,7 +72,7 @@ describe('ProductRangesService', () => {
         currency: 'USD',
         isActive: true,
         brandId: '123e4567-e89b-12d3-a456-426614174000',
-        brand: null,
+        brand: mockBrand,
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -100,7 +111,7 @@ describe('ProductRangesService', () => {
           currency: 'USD',
           isActive: true,
           brandId: '123e4567-e89b-12d3-a456-426614174000',
-          brand: null,
+          brand: mockBrand,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
@@ -153,7 +164,7 @@ describe('ProductRangesService', () => {
           currency: 'USD',
           isActive: true,
           brandId: brandId,
-          brand: null,
+          brand: mockBrand,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
@@ -206,7 +217,7 @@ describe('ProductRangesService', () => {
         currency: 'USD',
         isActive: true,
         brandId: '123e4567-e89b-12d3-a456-426614174000',
-        brand: null,
+        brand: mockBrand,
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -265,7 +276,7 @@ describe('ProductRangesService', () => {
         currency: 'USD',
         isActive: true,
         brandId: '123e4567-e89b-12d3-a456-426614174000',
-        brand: null,
+        brand: mockBrand,
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -327,7 +338,7 @@ describe('ProductRangesService', () => {
         currency: 'USD',
         isActive: true,
         brandId: '123e4567-e89b-12d3-a456-426614174000',
-        brand: null,
+        brand: mockBrand,
         createdAt: new Date(),
         updatedAt: new Date(),
       };

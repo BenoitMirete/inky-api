@@ -4,6 +4,8 @@ import { BrandsService } from '../brands.service';
 import { Brand } from '../entities/brand.entity';
 import { CreateBrandDto } from '../dto/create-brand.dto';
 import { UpdateBrandDto } from '../dto/update-brand.dto';
+import { PaginationDto } from '../../common/dto/pagination.dto';
+import { PaginatedResponseDto } from '../../common/dto/paginated-response.dto';
 
 describe('BrandsController', () => {
   let controller: BrandsController;
@@ -15,6 +17,7 @@ describe('BrandsController', () => {
     description: 'A test brand',
     createdAt: new Date(),
     updatedAt: new Date(),
+    productRanges: [],
   };
 
   const mockBrandsService = {
@@ -65,15 +68,24 @@ describe('BrandsController', () => {
   });
 
   describe('findAll', () => {
-    it('should return an array of brands', async () => {
-      const mockBrands: Brand[] = [mockBrand];
+    it('should return paginated brands', async () => {
+      const paginationDto: PaginationDto = { page: 1, limit: 10 };
+      const mockResponse: PaginatedResponseDto<Brand> = {
+        data: [mockBrand],
+        page: 1,
+        limit: 10,
+        total: 1,
+        totalPages: 1,
+        hasNext: false,
+        hasPrev: false,
+      };
 
-      mockBrandsService.findAll.mockResolvedValue(mockBrands);
+      mockBrandsService.findAll.mockResolvedValue(mockResponse);
 
-      const result = await controller.findAll();
+      const result = await controller.findAll(paginationDto);
 
-      expect(mockBrandsService.findAll).toHaveBeenCalled();
-      expect(result).toEqual(mockBrands);
+      expect(mockBrandsService.findAll).toHaveBeenCalledWith(paginationDto);
+      expect(result).toEqual(mockResponse);
     });
   });
 

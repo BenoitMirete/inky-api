@@ -58,7 +58,7 @@ jobs:
         run: pnpm lint --format=json > eslint-report.json || true
 
       - name: Run Prettier check
-        run: pnpm exec prettier --check "src/**/*.ts" "test/**/*.ts" --list-different
+        run: pnpm exec prettier --check "src/**/*.ts" "test/**/*.ts"
 
       - name: TypeScript strict check
         run: pnpm exec tsc --noEmit --strict

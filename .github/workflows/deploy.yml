@@ -61,17 +61,8 @@ jobs:
       - name: Run e2e tests
         run: pnpm test:e2e
 
-      - name: Build application for Vercel
-        run: pnpm build:vercel
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          working-directory: ./
-          scope: ${{ secrets.VERCEL_ORG_ID }}
+      - name: Build application
+        run: pnpm build
 
       - name: Create deployment artifact
         run: |

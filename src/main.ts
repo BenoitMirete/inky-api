@@ -11,7 +11,9 @@ async function bootstrap() {
   // Swagger configuration
   const config = new DocumentBuilder()
     .setTitle('Inky API')
-    .setDescription('A modern NestJS API for brand and product range management')
+    .setDescription(
+      'A modern NestJS API for brand and product range management',
+    )
     .setVersion('1.0')
     .addTag('welcome', 'Welcome and health check endpoints')
     .addTag('brands', 'Brand management endpoints')

@@ -17,7 +17,6 @@ A modern, production-ready NestJS API with comprehensive CI/CD pipeline, automat
 - 📝 **Commit Standards** - Husky and Commitlint for consistent commits
 - 🏗️ **Modular Architecture** - Clean, scalable code structure
 - 🐳 **Docker Support** - Containerized development and production environments
-- 🌐 **Vercel Deployment** - Serverless deployment with automatic scaling
 - 🔒 **Security** - Automated security audits and dependency updates
 
 ## 🚀 Quick Start
@@ -175,7 +174,6 @@ pnpm format            # Format code with Prettier
 
 # Build
 pnpm build             # Build for production
-pnpm build:vercel      # Build for Vercel deployment
 ```
 
 ### Project Structure
@@ -220,17 +218,6 @@ docker-compose -f docker-compose.dev.yml down
 
 ## 🚀 Deployment
 
-### Vercel (Recommended)
-
-This project is configured for automatic deployment to Vercel. Follow the [Vercel Setup Guide](./VERCEL_SETUP.md) for detailed instructions.
-
-**Quick Setup:**
-1. Create a Vercel account and project
-2. Add GitHub secrets (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`)
-3. Push to `main` branch for automatic deployment
-
-### Other Options
-
 **Docker:**
 ```bash
 docker build -t inky-api .
@@ -262,9 +249,6 @@ NODE_ENV=development
 PORT=3000
 ```
 
-### Vercel Configuration
-
-The project includes `vercel.json` for serverless deployment configuration.
 
 ## 🧪 Testing
 
@@ -299,7 +283,6 @@ GitHub Actions workflows provide:
 - **CI Workflow** - Automated testing on multiple Node.js versions
 - **Code Quality** - Linting, formatting, and security checks
 - **Dependencies** - Automated security audits and updates
-- **Deploy** - Automatic deployment to Vercel
 
 ## 🤝 Contributing
 
